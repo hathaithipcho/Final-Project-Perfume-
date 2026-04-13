@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Blush — Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.logo{text-decoration:none!important;border-bottom:none!important;border:none!important;}</style>
+</head>
+<body>
+<canvas id="petalCanvas"></canvas>
+<svg class="corner-botanical tl" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+  <path d="M30,280 Q40,220 35,170 Q30,120 50,80 Q65,50 55,20" stroke="#8fad88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M38,200 Q20,185 10,170" stroke="#8fad88" stroke-width="1.5" fill="none"/>
+  <ellipse cx="8" cy="168" rx="14" ry="7" fill="#a8c89e" opacity="0.75" transform="rotate(-30 8 168)"/>
+  <g transform="translate(50,22)"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#f3b8c4" opacity="0.8" transform="rotate(-20)"/><circle cx="1" cy="-8" r="5" fill="#e07f98" opacity="0.7"/></g>
+</svg>
+<svg class="corner-botanical tr" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">
+  <path d="M170,280 Q160,220 165,170 Q170,120 150,80 Q135,50 145,20" stroke="#8fad88" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M162,200 Q180,185 190,170" stroke="#8fad88" stroke-width="1.5" fill="none"/>
+  <ellipse cx="192" cy="168" rx="14" ry="7" fill="#a8c89e" opacity="0.75" transform="rotate(30 192 168)"/>
+  <g transform="translate(150,22)"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#f9dde2" opacity="0.8" transform="rotate(20)"/><circle cx="-1" cy="-8" r="5" fill="#e4a0b2" opacity="0.7"/></g>
+</svg>
+<svg class="corner-botanical bl" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10,200 Q15,150 20,120 Q25,95 18,70" stroke="#9ab892" stroke-width="2" fill="none" opacity="0.6"/>
+  <ellipse cx="40" cy="155" rx="18" ry="7" fill="#a8c89e" opacity="0.4" transform="rotate(-25 40 155)"/>
+</svg>
+<svg class="corner-botanical br" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M210,200 Q205,150 200,120 Q195,95 202,70" stroke="#9ab892" stroke-width="2" fill="none" opacity="0.6"/>
+  <ellipse cx="180" cy="155" rx="18" ry="7" fill="#a8c89e" opacity="0.4" transform="rotate(25 180 155)"/>
+</svg>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 ตะกร้าสินค้า</h3><button class="cart-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty">ยังไม่มีสินค้าในตะกร้า 🌸</div></div>
+  <div class="cart-footer-panel" id="cartFooterPanel" style="display:none">
+    <div class="cart-total"><span class="cart-total-label">ยอดรวมทั้งหมด</span><span class="cart-total-amount" id="cartTotal">฿0</span></div>
+    <button class="checkout-btn" onclick="showToast('🌸 ขอบคุณที่สั่งซื้อ!')">ยืนยันคำสั่งซื้อ</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="index.html" onclick="closeMobileNav()">Home</a>
+  <a href="collection.html" onclick="closeMobileNav()">Collection</a>
+  <a href="about.html" onclick="closeMobileNav()">About</a>
+  <a href="contact.html" onclick="closeMobileNav()">Contact</a>
+  <a href="reviews.html" onclick="closeMobileNav()">Reviews</a>
+  <a href="support.html" onclick="closeMobileNav()">Customer Support</a>
+</div>
+
+<header>
+  <a class="logo" href="index.html">Maison Blush</a>
+  <nav id="desktopNav">
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="reviews.html" class="nav-active">Reviews</a>
+    <a href="support.html">Customer Support</a>
+    <a href="team.html">ผู้จัดทำ</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-icon-btn" onclick="openCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews" id="reviews" style="padding-top:100px">
+  <div class="section-label reveal">— ความคิดเห็นจากลูกค้า —</div>
+  <h2 class="reveal">รีวิวจากลูกค้า</h2>
+  <div class="divider-botanical reveal">
+    <span>🌿</span><span class="line"></span><span class="bloom">✿</span><span class="line"></span><span>🌿</span>
+  </div>
+
+  <!-- Rating Summary -->
+  <div class="reveal" style="max-width:400px;margin:0 auto 50px;background:rgba(255,255,255,0.88);border-radius:20px;padding:28px;border:1px solid rgba(243,198,206,0.4);text-align:center">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:600;color:var(--pink-deep);line-height:1">4.8</div>
+    <div style="color:#f3b6c1;font-size:22px;letter-spacing:4px;margin:6px 0">★★★★★</div>
+    <div style="font-size:12px;color:var(--text-light);letter-spacing:2px">จาก 128 รีวิว</div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)">
+        <span style="width:14px">5★</span>
+        <div style="flex:1;height:6px;background:#f0e8ea;border-radius:4px;overflow:hidden"><div style="width:78%;height:100%;background:linear-gradient(90deg,#f3b6c1,#e8aeb7);border-radius:4px"></div></div>
+        <span>78%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)">
+        <span style="width:14px">4★</span>
+        <div style="flex:1;height:6px;background:#f0e8ea;border-radius:4px;overflow:hidden"><div style="width:16%;height:100%;background:linear-gradient(90deg,#f3b6c1,#e8aeb7);border-radius:4px"></div></div>
+        <span>16%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)">
+        <span style="width:14px">3★</span>
+        <div style="flex:1;height:6px;background:#f0e8ea;border-radius:4px;overflow:hidden"><div style="width:4%;height:100%;background:linear-gradient(90deg,#f3b6c1,#e8aeb7);border-radius:4px"></div></div>
+        <span>4%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)">
+        <span style="width:14px">2★</span>
+        <div style="flex:1;height:6px;background:#f0e8ea;border-radius:4px;overflow:hidden"><div style="width:1%;height:100%;background:linear-gradient(90deg,#f3b6c1,#e8aeb7);border-radius:4px"></div></div>
+        <span>1%</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)">
+        <span style="width:14px">1★</span>
+        <div style="flex:1;height:6px;background:#f0e8ea;border-radius:4px;overflow:hidden"><div style="width:1%;height:100%;background:linear-gradient(90deg,#f3b6c1,#e8aeb7);border-radius:4px"></div></div>
+        <span>1%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid" style="margin-bottom:60px">
+    <div class="review-card reveal-left">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"หอมมากเลยค่ะ ติดทนทั้งวัน กลิ่น Rose Velvet นุ่มละมุน ใช้แล้วรู้สึกมั่นใจมาก แนะนำเลยค่ะ!"</p>
+      <div class="review-author">
+        <div class="review-avatar">น</div>
+        <div><div class="review-name">นภาพร ชมภู</div><div class="review-product">Rose Velvet · 50 ml</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Blush Muse เป็นกลิ่นที่ฉันตามหามานาน หอมหวานแบบ powdery แต่ไม่หนักเกิน บรรจุภัณฑ์สวยงามมาก!"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#c8b8d8,#e8aeb7)">พ</div>
+        <div><div class="review-name">พิมพ์ลดา วงศ์สุข</div><div class="review-product">Blush Muse · 100 ml</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal-right">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Pink Aura สดชื่นมาก เหมาะสำหรับใส่ตอนเช้าไปทำงาน กลิ่น Jasmine กับ Citrus ผสมกันได้ดีมากเลย"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#a8c89e,#f3c6ce)">ส</div>
+        <div><div class="review-name">สุภาพร แก้วมณี</div><div class="review-product">Pink Aura · 30 ml</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal-left">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Velvet Noir เป็นกลิ่นที่ unique มากๆ ใส่แล้วได้รับคำชมตลอด กลิ่นอยู่ทนมากกว่า 12 ชั่วโมงเลย!"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#8b6f8b,#c4a0b8)">ว</div>
+        <div><div class="review-name">วรรณิดา ลิ้มสกุล</div><div class="review-product">Velvet Noir · 50 ml</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Sakura Dew หอมอ่อนๆ เหมาะกับอากาศร้อน ใส่ทุกวันเลยค่ะ กลิ่นสะอาด สดใส ไม่ฉุน แพ็กเกจสวยมากด้วย"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#f3b8c4,#fde0e8)">อ</div>
+        <div><div class="review-name">อรพรรณ ทองดี</div><div class="review-product">Sakura Dew · 30 ml</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal-right">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Golden Iris กลิ่นหรูหรามากค่ะ รู้สึกเหมือนใส่น้ำหอม designer เลย ราคาคุ้มมากๆ บริการจัดส่งเร็วมาก"</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#d4b896,#e8c87a)">ก</div>
+        <div><div class="review-name">กัญญา ศรีสมบูรณ์</div><div class="review-product">Golden Iris · 100 ml</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Write Review Form -->
+  <div class="review-form-wrap reveal">
+    <h3 class="review-form-title">เขียนรีวิวของคุณ ✿</h3>
+    <div class="form-group">
+      <label>ชื่อของคุณ</label>
+      <input type="text" class="form-input" placeholder="ชื่อ-นามสกุล" id="reviewName">
+    </div>
+    <div class="form-group">
+      <label>สินค้าที่ใช้</label>
+      <select class="form-input" id="reviewProduct">
+        <option>Rose Velvet</option>
+        <option>Blush Muse</option>
+        <option>Pink Aura</option>
+        <option>Velvet Noir</option>
+        <option>Sakura Dew</option>
+        <option>Golden Iris</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>คะแนน</label>
+      <div class="star-select" id="starSelect">
+        <span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span>
+        <span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span><span onclick="setStars(5)">★</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>ความคิดเห็น</label>
+      <textarea class="form-textarea" placeholder="แชร์ประสบการณ์ของคุณกับ Maison Blush..." id="reviewText"></textarea>
+    </div>
+    <button class="submit-review" onclick="submitReview()">ส่งรีวิว ✿</button>
+  </div>
+</section>
+
+<footer>
+  <svg class="footer-vine" viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 Q100,10 200,35 Q300,58 400,30 Q500,5 600,32 Q700,58 800,28 Q900,5 1000,34 Q1100,58 1200,38" stroke="#b8d4ae" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <circle cx="600" cy="32" r="5" fill="#f9dde2" opacity="0.7"/>
+  </svg>
+  <div class="footer-botanical">✿ &ensp; 🌿 &ensp; ✿</div>
+  <div class="logo footer-logo">Maison Blush</div>
+  <p>© 2026 Maison Blush. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
